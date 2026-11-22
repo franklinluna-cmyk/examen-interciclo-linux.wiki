@@ -43,8 +43,11 @@ sudo firewall-cmd --reload
   * Verificación en servidor con `ss -tlnp | grep 2222` mostrando `sshd` en estado `LISTEN` sobre `0.0.0.0:2222`.
   * Conexión remota exitosa desde Windows utilizando el nombre de dominio y el puerto personalizado: `ssh -p 2222 luna1234@ssh.luna.lab`, obteniendo el prompt `luna1234@srv-luna`.
   * Auditoría final de `firewalld` (solo puertos necesarios activos) y `SELinux` en modo `Enforcing`.
-  * *(Borra esta línea y arrastra aquí tu captura de `ssh -p 2222 luna1234@ssh.luna.lab` desde Windows)*
-  * *(Borra esta línea y arrastra aquí tu captura de `firewall-cmd --list-all` y `getenforce`)*
+
+![Conexion SSH](https://github.com/franklinluna-cmyk/examen-interciclo-linux/blob/main/05-ssh.png?raw=true)
+
+![Firewall y SELinux](https://github.com/franklinluna-cmyk/examen-interciclo-linux/blob/main/06-firewall.png?raw=true)
+
 * **Incidente encontrado y solución:**
   * **Incidente:** Al editar `/etc/ssh/sshd_config`, se cambió el número a `2222` manteniendo inicialmente el carácter `#` al inicio (`#Port 2222`), por lo que el demonio seguía interpretando la línea como comentario.
   * **Solución:** Se eliminó el `#` para dejar activa la directiva `Port 2222`, se reinició `sshd` y se confirmó la escucha en el puerto `2222` mediante `ss -tlnp`.
