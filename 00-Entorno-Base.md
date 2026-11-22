@@ -19,5 +19,26 @@ ping -c 10 8.8.8.8
 
 # Creación de carpeta dedicada de respaldos
 sudo mkdir -p /root/backups_interciclo/
-<img width="1365" height="539" alt="image" src="https://github.com/user-attachments/assets/456fb9e9-0298-49b9-b875-ae4ecc9bacf4" />
-<img width="1366" height="171" alt="image" src="https://github.com/user-attachments/assets/9064b0ed-48dd-44d2-aa47-3aae88256db8" />
+```
+
+## 03 Aseguramiento Seguridad SELinux/Firewall
+Se verificó que tanto `firewalld` como `SELinux` permanezcan activos y en modo estricto (`Enforcing`) desde el despliegue inicial, manteniendo restringido el acceso al directorio `/root/backups_interciclo/`:
+
+```bash
+sudo systemctl status firewalld
+getenforce
+sudo ls -ld /root/backups_interciclo/
+```
+
+## 04 Pruebas de Aceptación y Troubleshooting
+* **Evidencias funcionales:**
+  * Identificación del nodo (`whoami`, `hostname`, `ip a`) y prueba de conectividad externa con `ping -c 10 8.8.8.8` (10 paquetes enviados, 0% pérdida).
+  * Listado de copias de seguridad generadas con marca de tiempo (`httpd.conf.bak_2026-11-21_1925`, `named.conf.bak_2026-11-21_1906`, `sshd_config.bak_2026-11-21_1926`).
+
+<img width="1001" height="508" alt="image" src="[https://github.com/user-attachments/assets/3dae1770-537a-487b-85db-43a9c7285d30](https://github.com/user-attachments/assets/3dae1770-537a-487b-85db-43a9c7285d30)" />
+
+<img width="634" height="169" alt="image" src="[https://github.com/user-attachments/assets/643f9268-4a92-4bb3-a1ff-9c147ecbfc3a](https://github.com/user-attachments/assets/643f9268-4a92-4bb3-a1ff-9c147ecbfc3a)" />
+
+* **Incidente encontrado y solución:**
+  * **Incidente:** Tras ejecutar `hostnamectl set-hostname srv-luna`, la sesión actual de terminal seguía mostrando el nombre anterior hasta reiniciar el intérprete de comandos.
+  * **Solución:** Se ejecutó `exec bash` para recargar la sesión y actualizar el prompt a `luna1234@srv-luna`.
