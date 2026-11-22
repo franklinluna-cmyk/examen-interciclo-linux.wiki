@@ -1,4 +1,4 @@
-### Página 2: `01-DNS`
+###  `01-DNS`
 
 ```markdown
 ## 01 Arquitectura y Requisitos
