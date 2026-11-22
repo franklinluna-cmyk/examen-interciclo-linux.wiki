@@ -74,7 +74,9 @@ sudo firewall-cmd --reload
 ## 04 Pruebas de Aceptación y Troubleshooting
 * **Evidencias funcionales:**
   * Desde la máquina anfitriona (Windows), apuntando el DNS al servidor `192.168.0.121`, se ejecutó `nslookup web.luna.lab` resolviendo correctamente a `192.168.0.121`.
-  * *(Borra esta línea y arrastra aquí tu captura de `nslookup` desde Windows)*
+
+![Resolucion DNS](https://github.com/franklinluna-cmyk/examen-interciclo-linux/blob/main/03-dns.png?raw=true)
+
 * **Incidente encontrado y solución:**
   * **Incidente:** Durante la edición inicial de `/etc/named.conf`, la omisión del punto y coma (`;`) al final de las listas `listen-on` y `allow-query` generaba un error de sintaxis.
   * **Solución:** Se añadieron los puntos y coma faltantes tras la IP `192.168.0.121` y `any`, se comentó `listen-on-v6` y se validó con `named-checkconf` antes de iniciar `named`.
