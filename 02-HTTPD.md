@@ -34,7 +34,9 @@ getenforce
 * **Evidencias funcionales:**
   * Verificación del servicio activo en el servidor (`systemctl is-active httpd` -> `active`).
   * Acceso desde el navegador de la máquina anfitriona mediante `http://web.luna.lab/`, cargando la página por defecto de Apache/CentOS sin alteraciones.
-  * *(Borra esta línea y arrastra aquí tu captura del navegador mostrando `http://web.luna.lab/`)*
+
+![Servidor Web](https://github.com/franklinluna-cmyk/examen-interciclo-linux/blob/main/04-web.png?raw=true)
+
 * **Incidente encontrado y solución:**
   * **Incidente:** El navegador del cliente no resolvía `web.luna.lab` mientras existía un servidor DNS secundario configurado en el adaptador de red de Windows.
   * **Solución:** Se dejó únicamente la IP del servidor Linux (`192.168.0.121`) como servidor DNS preferido en el adaptador Ethernet de Windows, logrando la carga inmediata de `http://web.luna.lab/`.
