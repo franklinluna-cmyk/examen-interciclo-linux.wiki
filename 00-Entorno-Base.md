@@ -19,3 +19,5 @@ ping -c 10 8.8.8.8
 
 # Creación de carpeta dedicada de respaldos
 sudo mkdir -p /root/backups_interciclo/
+<img width="1365" height="539" alt="image" src="https://github.com/user-attachments/assets/456fb9e9-0298-49b9-b875-ae4ecc9bacf4" />
+<img width="1366" height="171" alt="image" src="https://github.com/user-attachments/assets/9064b0ed-48dd-44d2-aa47-3aae88256db8" />
